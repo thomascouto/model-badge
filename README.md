@@ -32,6 +32,19 @@ In the desktop app, where `/plugin` does not run: click **+** next to the prompt
 box, then **Plugins**, **Add marketplace** with `thomascouto/model-badge`, then
 **Add plugin**.
 
+## Update
+
+New versions are listed under
+[Releases](https://github.com/thomascouto/model-badge/releases). Third-party
+marketplaces do not update by themselves by default:
+
+```
+claude plugin marketplace update model-badge
+claude plugin update model-badge@model-badge
+```
+
+Restart Claude Code to apply.
+
 ## Colors
 
 `model @ effort` is colored by effort level. Exact shades follow your terminal
@@ -72,6 +85,31 @@ claude plugin validate .
 claude plugin test .
 claude --plugin-dir .
 ```
+
+## Releasing
+
+`main` changes only through squash-merged pull requests. The PR title becomes
+the commit message, must be a
+[Conventional Commit](https://www.conventionalcommits.org), and decides the next
+version:
+
+| Title | Release |
+|---|---|
+| `fix:`, `perf:`, `revert:` | patch |
+| `feat:` | minor |
+| any type with `!`, such as `feat!:` or `refactor!:` | minor while below 1.0, major after |
+| `docs:`, `style:`, `chore:`, `refactor:`, `test:`, `build:`, `ci:` | none |
+
+[release-please](https://github.com/googleapis/release-please) keeps a release PR
+with the next version and changelog. Merging it creates the GitHub release and
+the `vX.Y.Z` and `model-badge--vX.Y.Z` tags. Do not edit `version` by hand.
+
+A bot opens and updates that PR, so CI does not start on it: close and reopen it
+just before merging.
+
+CI runs on a pinned Claude Code version. The `canary` workflow runs it weekly on
+the latest one; GitHub disables that schedule after 60 days without activity, so
+re-enable it under **Actions** if that happens.
 
 ## License
 
