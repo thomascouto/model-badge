@@ -1,0 +1,11 @@
+{
+  "name": "model-badge",
+  "version": "0.1.0",
+  "description": "Shows 'git branch - model @ effort' above the prompt for the main loop and each running subagent",
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "thomascouto"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/thomascouto/model-badge"
+}

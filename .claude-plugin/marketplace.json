@@ -1,0 +1,13 @@
+{
+  "name": "model-badge",
+  "description": "Branch, model and effort badge above the Claude Code prompt",
+  "owner": {
+    "name": "thomascouto"
+  },
+  "plugins": [
+    {
+      "name": "model-badge",
+      "source": "./"
+    }
+  ]
+}

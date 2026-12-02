@@ -1,0 +1,78 @@
+# model-badge
+
+A [Claude Code](https://claude.com/claude-code) mod that shows which git branch,
+model and effort level each task is running on, in a band above the prompt.
+
+```
+feat/x - opus-5-5 @ high
+fix/y - haiku-5-5 @ low  Find configs
+```
+
+The first row is the main conversation and stays between turns. Each running
+subagent adds a row with its task description, removed when it finishes. A
+subagent working in its own worktree shows that worktree's branch.
+
+## Install
+
+At the prompt of a terminal session:
+
+```
+/plugin install model-badge --marketplace thomascouto/model-badge
+```
+
+Answer `y` to add the marketplace, then pick a scope.
+
+From a shell:
+
+```
+claude plugin install model-badge --marketplace thomascouto/model-badge
+```
+
+In the desktop app, where `/plugin` does not run: click **+** next to the prompt
+box, then **Plugins**, **Add marketplace** with `thomascouto/model-badge`, then
+**Add plugin**.
+
+## Colors
+
+`model @ effort` is colored by effort level. Exact shades follow your terminal
+palette.
+
+| Effort | Color |
+|---|---|
+| `low` | green |
+| `medium` | cyan |
+| `high` | yellow |
+| `xhigh` | magenta |
+| `max` | red |
+| numeric or `n/a` | default |
+
+`n/a` means the request carried no effort setting.
+
+## Limitations
+
+- Rows appear after the first model request following installation.
+- Branch, model and effort refresh on each model request, so a checkout,
+  `/model` or `/effort` between turns shows on your next message.
+- A branch too long for the row is shortened with `…`.
+- Outside a git repository, or on a detached `HEAD`, only `model @ effort` shows.
+- The effort shown is the one the request asks for; a limit may lower what is
+  actually sent.
+- Workflow agents are not listed by the engine, so their row has no task
+  description and uses the session's branch.
+
+## Compatibility
+
+Built on Claude Code 2.1.334. The mod API is in early access and may change
+between releases.
+
+## Development
+
+```
+claude plugin validate .
+claude plugin test .
+claude --plugin-dir .
+```
+
+## License
+
+MIT
