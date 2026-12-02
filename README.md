@@ -1,5 +1,10 @@
 # model-badge
 
+[![ci](https://github.com/thomascouto/model-badge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thomascouto/model-badge/actions/workflows/ci.yml)
+[![canary](https://github.com/thomascouto/model-badge/actions/workflows/canary.yml/badge.svg)](https://github.com/thomascouto/model-badge/actions/workflows/canary.yml)
+[![release](https://img.shields.io/github/v/release/thomascouto/model-badge)](https://github.com/thomascouto/model-badge/releases/latest)
+[![license](https://img.shields.io/github/license/thomascouto/model-badge)](LICENSE)
+
 A [Claude Code](https://claude.com/claude-code) mod that shows which git branch,
 model and effort level each task is running on, in a band above the prompt.
 
